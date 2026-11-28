@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | PC Builder</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <a class="marca" href="index.html"><img src="img/logo.png" alt="Logotipo PC Builder: hexágono com um processador"> PC Builder</a>
+      <nav aria-label="Menu principal">
+      <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="servicos.html">Montador</a></li>
+        <li><a href="contato.html" class="ativo" aria-current="page">Contato</a></li>
+      </ul>
+      </nav>
+      <button type="button" id="tema-btn">Modo claro</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h1>Fale com a gente</h1>
+      <p>Sugestões de peças, dúvidas ou erros no site? Envie uma mensagem.</p>
+    </section>
+
+    <section>
+      <form id="form-contato" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome completo">
+        <span class="erro" id="erro-nome"></span>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="voce@email.com">
+        <span class="erro" id="erro-email"></span>
+
+        <label for="telefone">Telefone (opcional)</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(48) 99999-9999">
+        <span class="erro" id="erro-telefone"></span>
+
+        <label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto">
+          <option>Dúvida sobre peças</option>
+          <option>Sugestão</option>
+          <option>Reportar erro</option>
+        </select>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+        <span class="erro" id="erro-mensagem"></span>
+
+        <button type="submit" class="btn">Enviar mensagem</button>
+        <p id="retorno" class="sucesso escondido" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 PC Builder - Trabalho Final de Desenvolvimento Web. Preços e desempenho são estimativas educacionais.</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
