@@ -22,17 +22,15 @@ img { max-width: 100%; display: block; }
 
 /*
 ==============================================================================
-SEÇÃO 2: VARIÁVEIS E PALETA DE CORES (tema escuro padrão / .claro)
+SEÇÃO 2: VARIÁVEIS E PALETA DE CORES (somente tema escuro)
 ==============================================================================
 */
 :root {
   --fundo: #0a1118; --painel: #121c26; --borda: #243545;
   --texto: #e8eef4; --suave: #95a7b8;
   --destaque: #ff3b3b; --apoio: #2fb8c8; --ok: #3ddc97;
-}
-body.claro {
-  --fundo: #f2f5f8; --painel: #ffffff; --borda: #cfd9e2;
-  --texto: #14202b; --suave: #53667a; --apoio: #0f7f8d; --ok: #0e8a58;
+  --fonte-titulo: "Rubik", "Segoe UI", Arial, sans-serif;
+  --fonte-texto: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 /*
@@ -40,10 +38,11 @@ body.claro {
 SEÇÃO 3: SELETORES DE TAG (elementos)
 ==============================================================================
 */
-body { background: var(--fundo); color: var(--texto); font-family: "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; transition: background .3s, color .3s; }
-h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin-bottom: 1rem; }
-h2 { font-size: 1.7rem; margin-bottom: .8rem; }
-h3 { font-size: 1.15rem; margin-bottom: .4rem; color: var(--apoio); }
+body { background: var(--fundo); color: var(--texto); font-family: var(--fonte-texto); line-height: 1.6; transition: background .3s, color .3s; }
+h1, h2, h3, h4 { font-family: var(--fonte-titulo); letter-spacing: -.01em; }
+h1 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin-bottom: 1rem; }
+h2 { font-weight: 700; font-size: 1.7rem; margin-bottom: .8rem; }
+h3 { font-weight: 600; font-size: 1.15rem; margin-bottom: .4rem; color: var(--apoio); }
 p { margin-bottom: .8rem; max-width: 70ch; }
 a { color: var(--apoio); }
 main { max-width: 1200px; margin: 0 auto; padding: 2rem 1.2rem; }
@@ -51,7 +50,7 @@ section { margin-bottom: 3rem; }
 li { margin-bottom: .4rem; }
 table { width: 100%; border-collapse: collapse; background: var(--painel); }
 th, td { padding: .8rem; border-bottom: 1px solid var(--borda); text-align: left; }
-th { background: #0d151d; color: #fff; }
+th { font-family: var(--fonte-titulo); font-weight: 600; background: #0d151d; color: #fff; }
 label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
 input, select, textarea { width: 100%; padding: .7rem; background: var(--fundo); color: var(--texto); border: 1px solid var(--borda); border-radius: 6px; font: inherit; }
 input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--apoio); }
@@ -66,19 +65,19 @@ SEÇÃO 4: SELETORES DE CLASSE (componentes, Flexbox e Grid)
 ==============================================================================
 */
 .topo { max-width: 1200px; margin: 0 auto; padding: .6rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.marca { display: flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--texto); text-decoration: none; }
+.marca { font-family: var(--fonte-titulo); font-size: 1.2rem; display: flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--texto); text-decoration: none; }
 .marca img { width: 40px; height: 40px; }
 .menu { display: flex; gap: .4rem; list-style: none; flex-wrap: wrap; }
 .menu li { margin: 0; }
-.menu a { display: block; padding: .5rem 1rem; border-radius: 6px; text-decoration: none; color: var(--texto); transition: background .2s, color .2s; }
+.menu a { font-family: var(--fonte-titulo); font-weight: 500; display: block; padding: .5rem 1rem; border-radius: 6px; text-decoration: none; color: var(--texto); transition: background .2s, color .2s; }
 .menu a:hover, .menu a.ativo { background: var(--destaque); color: #fff; }
 .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
 .hero { display: flex; align-items: center; gap: 2rem; min-height: 360px; padding: 3rem 2rem; border-radius: 10px; background: linear-gradient(90deg, #0a1118ee 40%, #0a111866), url("../img/banner.jpg") center / cover; color: #e8eef4; }
 .hero p { color: #c3d0dc; }
-.btn { display: inline-block; padding: .8rem 1.6rem; background: var(--destaque); color: #fff; border: 0; border-radius: 6px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s, filter .2s; }
+.btn { font-family: var(--fonte-titulo); display: inline-block; padding: .8rem 1.6rem; background: var(--destaque); color: #fff; border: 0; border-radius: 6px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s, filter .2s; }
 .btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
 .btn-sec { background: transparent; border: 1px solid var(--apoio); color: var(--apoio); }
-.preco { font-size: 1.6rem; font-weight: 700; color: var(--ok); }
+.preco { font-family: var(--fonte-titulo); font-size: 1.6rem; font-weight: 700; color: var(--ok); }
 .erro { color: var(--destaque); font-size: .85rem; min-height: 1.1rem; display: block; }
 .sucesso { margin-top: 1rem; padding: 1rem; border-radius: 6px; background: #3ddc9733; border: 1px solid var(--ok); }
 .escondido { display: none; }
@@ -88,35 +87,45 @@ SEÇÃO 4: SELETORES DE CLASSE (componentes, Flexbox e Grid)
 /* Montador de PC */
 .montador { display: grid; grid-template-columns: 220px 1fr 340px; gap: 1.2rem; align-items: start; }
 .categorias { display: flex; flex-direction: column; gap: .5rem; }
-.cat-btn { text-align: left; padding: .9rem 1rem; background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; transition: border-color .2s, background .2s; }
-.cat-btn small { display: block; font-weight: 400; color: var(--suave); font-size: .78rem; }
+.cat-btn { font-family: var(--fonte-titulo); text-align: left; padding: .9rem 1rem; background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; transition: border-color .2s, background .2s; }
+.cat-btn small { font-family: var(--fonte-texto); display: block; font-weight: 400; color: var(--suave); font-size: .78rem; }
 .cat-btn:hover { border-color: var(--apoio); }
 .cat-btn.ativo { border-color: var(--destaque); background: #ff3b3b22; }
 .opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .9rem; }
 .opcao { text-align: center; padding: 1.1rem .8rem; background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; font: inherit; cursor: pointer; transition: transform .2s, border-color .2s; }
 .opcao:hover { transform: translateY(-3px); border-color: var(--apoio); }
 .opcao.escolhida { border: 2px solid var(--destaque); }
-.opcao strong { display: block; margin-bottom: .4rem; }
+.opcao strong { font-family: var(--fonte-titulo); font-weight: 600; display: block; margin-bottom: .4rem; }
 .opcao .delta { color: var(--suave); }
 .jogo { margin-bottom: .9rem; }
+.jogo-topo strong { font-family: var(--fonte-titulo); font-weight: 600; }
 .jogo-topo { display: flex; justify-content: space-between; font-size: .9rem; }
 .barra { height: 8px; background: var(--borda); border-radius: 4px; overflow: hidden; margin-top: .2rem; }
 .barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--destaque), var(--apoio)); transition: width .4s; }
 .aviso { background: #ffb02033; border: 1px solid #ffb020; padding: .6rem; border-radius: 6px; font-size: .88rem; margin-bottom: 1rem; }
 .resumo { font-size: .88rem; color: var(--suave); }
 
+/* Configurações prontas por orçamento */
+.configs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; align-items: start; }
+.config { display: flex; flex-direction: column; }
+.config h3 { font-size: 1.4rem; color: var(--destaque); }
+.config h4 { font-size: 1rem; margin: 1.2rem 0 .6rem; padding-top: 1rem; border-top: 1px solid var(--borda); }
+.faixa-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); margin: .6rem 0 0; }
+.pecas-lista { list-style: none; font-size: .88rem; margin-top: .6rem; }
+.pecas-lista li { display: flex; justify-content: space-between; gap: .8rem; margin: 0; padding: .3rem 0; border-bottom: 1px dashed var(--borda); text-align: right; }
+.pecas-lista span { color: var(--suave); text-align: left; flex: none; }
+.config .btn { margin-top: 1rem; text-align: center; }
+
 /*
 ==============================================================================
 SEÇÃO 5: SELETORES DE ID / CONTAINERS
 ==============================================================================
 */
-#tema-btn { background: transparent; border: 1px solid var(--borda); color: var(--texto); padding: .45rem .8rem; border-radius: 20px; cursor: pointer; font: inherit; }
-#tema-btn:hover { border-color: var(--apoio); }
 #montador { scroll-margin-top: 80px; }
 #painel-resultado { position: sticky; top: 90px; }
 #form-contato { max-width: 640px; background: var(--painel); padding: 1.5rem; border: 1px solid var(--borda); border-radius: 8px; }
 #form-contato .btn { margin-top: 1rem; }
-div#faixa-preco { font-size: 1.5rem; font-weight: 700; color: var(--ok); margin: .4rem 0 1rem; }
+div#faixa-preco { font-family: var(--fonte-titulo); font-size: 1.5rem; font-weight: 700; color: var(--ok); margin: .4rem 0 1rem; }
 
 /*
 ==============================================================================

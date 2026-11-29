@@ -1,19 +1,6 @@
 /* TRABALHO FINAL - WEB DESIGN | PC Builder | JavaScript */
 
-/* ===== 1. MODO CLARO / ESCURO (todas as páginas) ===== */
-const botaoTema = document.getElementById("tema-btn");
-function aplicarTema(claro) {
-  document.body.classList.toggle("claro", claro);
-  if (botaoTema) botaoTema.textContent = claro ? "Modo escuro" : "Modo claro";
-}
-try { aplicarTema(localStorage.getItem("tema") === "claro"); } catch (e) { aplicarTema(false); }
-if (botaoTema) {
-  botaoTema.addEventListener("click", () => {
-    const claro = !document.body.classList.contains("claro");
-    aplicarTema(claro);
-    try { localStorage.setItem("tema", claro ? "claro" : "escuro"); } catch (e) {}
-  });
-}
+/* ===== 1. TEMA: o site usa somente o modo escuro (definido no CSS) ===== */
 
 /* ===== 2. FORMULÁRIO DE CONTATO ===== */
 const form = document.getElementById("form-contato");
@@ -138,6 +125,17 @@ if (montador) {
   const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const pegar = (cat, e) => pecas[cat].itens.find((i) => i.id === e[cat]);
   const obter = (cat) => pegar(cat, escolha);
+
+  /* ---------- Estimativa de FPS (usada no painel e nas configurações prontas) ---------- */
+  const estimarFps = (j, cpu, gpu, ram) => {
+    const fatorRam = !ram ? 0.8 : ram.gb >= 32 ? 1 : 0.92;
+    return Math.min(j.max, Math.round((gpu.score * (1 - j.peso) + cpu.score * j.peso) * j.mult * fatorRam));
+  };
+  const perfis = [
+    { id: "entrada", nome: "Baixo orçamento", desc: "Boa para jogar em Full HD com o melhor custo-benefício." },
+    { id: "medio", nome: "Médio orçamento", desc: "Equilíbrio entre preço e desempenho, com folga para jogos pesados." },
+    { id: "extremo", nome: "Alto orçamento", desc: "Sem concessões: desempenho máximo em qualquer jogo." },
+  ];
 
   /* ---------- Compatibilidade ---------- */
   function problemas(e) {
@@ -389,23 +387,32 @@ if (montador) {
     });
   }
 
-  function desenharAcervo() {
-    const lista = document.getElementById("lista-gabinetes");
+  function desenharConfigs() {
+    const lista = document.getElementById("lista-configs");
+    if (!lista) return;
     lista.innerHTML = "";
-    gabinetes.forEach((c) => {
-      const a = document.createElement("article");
-      const mot = escolha.case === c.id ? "" : motivo("case", c);
-      a.innerHTML = "<div class='miniatura'>" + miniatura(c) + "</div><h3>" + c.nome + "</h3><p>" + c.desc + "</p><ul><li>Medidas: " + c.dim.join(" x ") +
-        " mm</li><li>Placas: " + c.ffs.join(", ") + "</li><li>Placa de vídeo até " + c.gpuMax + " mm</li><li>Cooler até " + c.coolerMax + " mm</li><li>Radiador: " + c.rad.join(" / ") + " mm</li><li>Fonte: " + c.psuFF.join(" / ") +
-        "</li></ul><p class='preco'>" + reais(c.preco) + "</p>" + (mot ? "<small class='motivo'>" + mot + "</small>" : "");
+    perfis.forEach((p) => {
+      const e = presets[p.id], cats = Object.keys(pecas), itens = cats.map((c) => pegar(c, e));
+      const total = itens.reduce((t, i) => t + i.preco, 0);
+      const cpu = pegar("cpu", e), gpu = pegar("gpu", e), ram = pegar("ram", e);
+      const card = document.createElement("article");
+      card.className = "config";
+      card.innerHTML = "<h3>" + p.nome + "</h3><p class='resumo'>" + p.desc + "</p>" +
+        "<p class='faixa-label'>Faixa de preço</p><div class='preco'>" + reais(total * 0.92) + " a " + reais(total * 1.08) + "</div>" +
+        "<ul class='pecas-lista'>" + cats.map((c, i) => "<li><span>" + pecas[c].nome + "</span>" + itens[i].nome + "</li>").join("") + "</ul>" +
+        "<h4>FPS estimado nos jogos</h4>" +
+        jogos.map((j) => {
+          const fps = estimarFps(j, cpu, gpu, ram);
+          return "<div class='jogo'><div class='jogo-topo'><span>" + j.nome + "</span><strong>" + fps + " FPS</strong></div>" +
+            "<div class='barra'><span style='width:" + Math.min(100, (fps / Math.min(j.max, 240)) * 100) + "%'></span></div></div>";
+        }).join("");
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "btn" + (escolha.case === c.id ? " btn-sec" : "");
-      b.disabled = !!mot;
-      b.textContent = escolha.case === c.id ? "Em uso no seu PC" : "Usar neste PC";
-      b.addEventListener("click", () => { escolha.case = c.id; categoria = "case"; desenhar("case"); montador.scrollIntoView(); });
-      a.appendChild(b);
-      lista.appendChild(a);
+      b.className = "btn";
+      b.dataset.preset = p.id;
+      b.textContent = "Carregar no montador";
+      card.appendChild(b);
+      lista.appendChild(card);
     });
   }
 
@@ -414,11 +421,11 @@ if (montador) {
     const total = escolhidas.reduce((s, c) => s + obter(c).preco, 0);
     document.getElementById("faixa-preco").textContent = total ? reais(total * 0.92) + " a " + reais(total * 1.08) : "R$ 0";
     const cpu = obter("cpu"), gpu = obter("gpu"), ram = obter("ram"), psu = obter("psu"), cl = obter("cooler");
-    const pronto = cpu && gpu, fatorRam = !ram ? 0.8 : ram.gb >= 32 ? 1 : 0.92;
+    const pronto = cpu && gpu;
     const lista = document.getElementById("lista-fps");
     lista.innerHTML = "";
     jogos.forEach((j) => {
-      const fps = pronto ? Math.min(j.max, Math.round((gpu.score * (1 - j.peso) + cpu.score * j.peso) * j.mult * fatorRam)) : 0;
+      const fps = pronto ? estimarFps(j, cpu, gpu, ram) : 0;
       const div = document.createElement("div");
       div.className = "jogo";
       div.innerHTML = "<div class='jogo-topo'><span>" + j.nome + "</span><strong>" + (pronto ? fps + " FPS" : "--") + "</strong></div>" +
@@ -436,8 +443,9 @@ if (montador) {
       escolhidas.length + " de " + cats.length + " peças. Peças incompatíveis ficam bloqueadas, com o motivo. Preço com ±8%.";
   }
 
-  function desenhar(mudou) { desenharCategorias(); desenharOpcoes(); desenharAcervo(); desenharResultado(); atualizarPalco(mudou); }
+  function desenhar(mudou) { desenharCategorias(); desenharOpcoes(); desenharResultado(); atualizarPalco(mudou); }
 
+  desenharConfigs();
   document.querySelectorAll("[data-preset]").forEach((b) =>
     b.addEventListener("click", () => { escolha = { ...presets[b.dataset.preset] }; desenhar("todas"); montador.scrollIntoView(); }));
   document.getElementById("limpar").addEventListener("click", () => { escolha = {}; categoria = "case"; desenhar("todas"); });
